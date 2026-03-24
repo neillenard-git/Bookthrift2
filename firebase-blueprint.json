@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user account information and role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["personal", "business"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "SavedTrip": {
+      "title": "Saved Trip",
+      "description": "A flight or trip saved by a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user who saved this trip." },
+        "type": { "type": "string", "enum": ["flight", "hotel", "car"] },
+        "details": { "type": "object", "description": "The trip details (e.g., flight offer object)." },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "type", "details", "savedAt"]
+    },
+    "ExclusiveDeal": {
+      "title": "Exclusive Deal",
+      "description": "Special deals available to registered users.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "discount": { "type": "string" },
+        "category": { "type": "string" },
+        "expiryDate": { "type": "string", "format": "date-time" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["title", "description", "discount", "category"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/saved_trips/{tripId}": {
+      "schema": "SavedTrip",
+      "description": "Trips saved by users."
+    },
+    "/exclusive_deals/{dealId}": {
+      "schema": "ExclusiveDeal",
+      "description": "Exclusive deals for members."
+    }
+  }
+}
